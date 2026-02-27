@@ -1,0 +1,39 @@
+{
+  "name": "skill-drift",
+  "version": "0.1.0",
+  "description": "Detect stale AI agent skills when codebases evolve",
+  "type": "module",
+  "bin": {
+    "skill-drift": "./dist/cli.js"
+  },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run lint && npm run build"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "picocolors": "^1.1.1",
+    "@anthropic-ai/sdk": "^0.36.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "typescript": "^5.8.0",
+    "tsx": "^4.19.0",
+    "@types/node": "^22.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": ["cli", "ai", "agents", "claude", "cursor", "skills", "drift"],
+  "license": "MIT",
+  "author": "Arif",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arifwn/skill-drift"
+  }
+}
